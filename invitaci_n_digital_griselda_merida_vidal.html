@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación de Graduación - Griselda Merida Vidal | Promo 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js para melodía instrumental ambiental ("Saber que se puede") -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Cormorant Garamond, Alex Brush, Playfair Display, Montserrat, UnifrakturMaguntia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: {
+                            50: '#FCFBF9',
+                            100: '#FAF7F2',
+                            200: '#F4EFE6',
+                            300: '#EAE2D3',
+                        },
+                        gold: {
+                            300: '#DFC58E',
+                            400: '#C5A059',
+                            500: '#B5945B',
+                            600: '#9A7B42',
+                        },
+                        terracotta: {
+                            300: '#D99B96',
+                            400: '#C87873',
+                            500: '#C85A53',
+                            600: '#A8443E',
+                            700: '#82312C',
+                        },
+                        ink: {
+                            700: '#4A433D',
+                            800: '#352F2B',
+                            900: '#241F1C',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                        script: ['Alex Brush', 'cursive'],
+                        sans: ['Montserrat', 'sans-serif'],
+                        gothic: ['UnifrakturMaguntia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo cálido elegante */
+        body {
+            background-color: #EFEAE1;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(200, 90, 83, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(197, 160, 89, 0.14) 0%, transparent 50%),
+                linear-gradient(135deg, #F5F0E6 0%, #EAE2D3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #352F2B;
+        }
+
+        /* Textura sutil de papel algodón */
+        .cotton-paper {
+            background-color: #FAF7F2;
+            background-image: 
+                radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(120, 100, 80, 0.04) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        /* Sobre en tonos crema marfil cálido */
+        .envelope-paper {
+            background: linear-gradient(145deg, #FCF9F4 0%, #F5EFE4 55%, #EDE4D4 100%);
+            box-shadow: 
+                0 25px 60px rgba(53, 47, 43, 0.22),
+                0 8px 20px rgba(53, 47, 43, 0.12),
+                inset 0 0 0 1px rgba(197, 160, 89, 0.45);
+        }
+
+        /* Solapa superior triangular del sobre */
+        .envelope-flap-top {
+            clip-path: polygon(0 0, 50% 56%, 100% 0);
+            transform-origin: top center;
+            transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease 0.3s;
+            background: linear-gradient(180deg, #F4ECE0 0%, #FAF6F0 85%, #E8DEC8 100%);
+        }
+
+        .envelope-opening .envelope-flap-top {
+            transform: rotateX(180deg);
+            opacity: 0;
+        }
+
+        /* Tarjeta asomándose desde el sobre al abrir */
+        .envelope-card-preview {
+            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .envelope-opening .envelope-card-preview {
+            transform: translateY(-38%);
+        }
+
+        .envelope-fade-out {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        /* Medallón del escudo institucional */
+        .crest-medallion {
+            background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #FAF6F0 70%, #E8DEC8 100%);
+            box-shadow: 
+                0 10px 25px rgba(53, 47, 43, 0.28),
+                0 0 0 4px #FAF6F0,
+                0 0 0 6px #C5A059,
+                inset 0 2px 6px rgba(255, 255, 255, 0.9);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+        }
+
+        .crest-medallion:hover {
+            transform: scale(1.08);
+            box-shadow: 
+                0 14px 32px rgba(197, 160, 89, 0.42),
+                0 0 0 4px #FAF6F0,
+                0 0 0 6px #B5945B,
+                inset 0 2px 6px rgba(255, 255, 255, 1);
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { box-shadow: 0 10px 25px rgba(53, 47, 43, 0.28), 0 0 0 4px #FAF6F0, 0 0 0 6px #C5A059, 0 0 0 6px rgba(197, 160, 89, 0.5); }
+            50% { box-shadow: 0 10px 25px rgba(53, 47, 43, 0.28), 0 0 0 4px #FAF6F0, 0 0 0 6px #C5A059, 0 0 0 18px rgba(197, 160, 89, 0); }
+        }
+        .pulse-medallion {
+            animation: gentlePulse 2.6s infinite;
+        }
+
+        /* Animación de entrada de la tarjeta principal */
+        .card-reveal {
+            opacity: 0;
+            transform: translateY(28px) scale(0.97);
+            transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Pétalos y destellos suaves */
+        .petal {
+            position: fixed;
+            top: -8%;
+            pointer-events: none;
+            z-index: 40;
+            border-radius: 150% 0 150% 0;
+            animation: petalFall linear infinite;
+        }
+
+        @keyframes petalFall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.75;
+            }
+            88% {
+                opacity: 0.65;
+            }
+            100% {
+                transform: translateY(112vh) rotate(480deg) translateX(35px);
+                opacity: 0;
+            }
+        }
+
+        /* Animación festiva al dar Like */
+        @keyframes heartPop {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.32); }
+            65% { transform: scale(0.92); }
+            100% { transform: scale(1); }
+        }
+        .animate-heart-pop {
+            animation: heartPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes floatBurst {
+            0% {
+                transform: translate(0, 0) scale(0.6);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.25);
+                opacity: 0;
+            }
+        }
+        .like-burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: floatBurst 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta-300/40 selection:text-ink-900 relative">
+
+    <!-- Contenedor de pétalos suaves -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- Controles flotantes superiores (Volver al sobre & Música ambiental) -->
+    <div class="fixed top-3.5 right-3.5 z-50 flex items-center gap-2">
+        <button id="reclose-btn" onclick="closeEnvelope()" title="Volver a ver el sobre cerrado"
+            class="hidden items-center gap-1.5 bg-ivory-50/90 hover:bg-ivory-200 text-ink-800 border border-gold-400/60 px-3 py-1.5 rounded-full shadow-md backdrop-blur-md transition-all text-xs font-sans font-medium cursor-pointer">
+            <i class="fa-regular fa-envelope text-gold-600"></i>
+            <span class="hidden sm:inline">Sobre</span>
+        </button>
+
+        <button id="music-toggle-btn" onclick="toggleMusic()" title="Activar o pausar música ambiental"
+            class="flex items-center gap-1.5 bg-ivory-50/90 hover:bg-ivory-200 text-ink-800 border border-gold-400/60 px-3.5 py-1.5 rounded-full shadow-md backdrop-blur-md transition-all text-xs font-sans font-medium cursor-pointer">
+            <i id="music-icon" class="fa-solid fa-volume-xmark text-terracotta-500"></i>
+            <span id="music-label">Música</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA 1: SOBRE CERRADO CON EL ESCUDO DE LA U.E. JATUM PAMPA         -->
+    <!-- ===================================================================== -->
+    <section id="envelope-screen" class="fixed inset-0 z-30 flex flex-col items-center justify-center p-4 bg-[#EFEAE1]/95 backdrop-blur-sm">
+        
+        <div class="text-center mb-6">
+            <p class="font-playfair italic text-gold-600 text-lg sm:text-xl mb-1">Invitación de Graduación</p>
+            <h1 class="font-script text-4xl sm:text-5xl text-ink-800">Griselda Merida Vidal</h1>
+            <p class="font-serif text-sm sm:text-base tracking-widest uppercase text-ink-700 mt-1">Promo 2026</p>
+        </div>
+
+        <!-- Sobre interactivo -->
+        <div id="envelope-wrapper" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Abrir sobre de invitación"
+            class="relative w-full max-w-[440px] aspect-[16/11] envelope-paper rounded-2xl cursor-pointer select-none group overflow-visible">
+            
+            <!-- Marco dorado fino interior del sobre -->
+            <div class="absolute inset-2.5 border border-gold-400/50 rounded-xl pointer-events-none z-20"></div>
+
+            <!-- Tarjeta interior asomándose ligeramente al abrir -->
+            <div class="envelope-card-preview absolute inset-x-5 top-4 bottom-4 bg-ivory-100 rounded-xl border border-gold-400/40 shadow-sm flex flex-col items-center justify-start pt-4 z-0">
+                <span class="font-playfair italic text-xs text-gold-600">Invitación :</span>
+                <span class="font-script text-2xl text-gold-500 mt-1">Griselda Merida Vidal</span>
+            </div>
+
+            <!-- Pliegues laterales e inferior del sobre -->
+            <div class="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none z-10">
+                <svg class="w-full h-full" viewBox="0 0 440 302" preserveAspectRatio="none">
+                    <!-- Pliegue izquierdo -->
+                    <polygon points="0,0 220,165 0,302" fill="#F4EDE1" stroke="#C5A059" stroke-width="0.9" stroke-opacity="0.55"/>
+                    <!-- Pliegue derecho -->
+                    <polygon points="440,0 220,165 440,302" fill="#F1E9DA" stroke="#C5A059" stroke-width="0.9" stroke-opacity="0.55"/>
+                    <!-- Pliegue inferior -->
+                    <polygon points="0,302 220,148 440,302" fill="#FAF6F0" stroke="#C5A059" stroke-width="1.1" stroke-opacity="0.7"/>
+                </svg>
+            </div>
+
+            <!-- Solapa superior triangular -->
+            <div class="envelope-flap-top absolute inset-0 rounded-t-2xl z-20 shadow-md pointer-events-none">
+                <svg class="w-full h-full" viewBox="0 0 440 302" preserveAspectRatio="none">
+                    <polyline points="0,0 220,169 440,0" fill="none" stroke="#C5A059" stroke-width="1.3" stroke-opacity="0.8"/>
+                </svg>
+            </div>
+
+            <!-- MEDALLÓN CENTRAL CON EL ESCUDO DE LA UNIDAD EDUCATIVA JATUM PAMPA -->
+            <div class="absolute inset-0 z-30 flex flex-col items-center justify-center pt-2">
+                <div class="crest-medallion pulse-medallion w-28 h-28 sm:w-32 sm:h-32 rounded-full flex items-center justify-center p-2">
+                    <!-- Escudo institucional U.E. Jatum Pampa -->
+                    <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-sm" aria-label="Escudo Unidad Educativa Jatum Pampa">
+                        <!-- Águila superior con alas extendidas -->
+                        <g fill="#1A1A1A">
+                            <path d="M108,36 L40,12 L52,21 L44,23 L58,30 L52,33 L68,38 L64,41 L82,45 L108,52 Z"/>
+                            <path d="M112,36 L180,12 L168,21 L176,23 L162,30 L168,33 L152,38 L156,41 L138,45 L112,52 Z"/>
+                            <line x1="56" y1="20" x2="96" y2="38" stroke="#FFFFFF" stroke-width="1.3"/>
+                            <line x1="62" y1="28" x2="96" y2="42" stroke="#FFFFFF" stroke-width="1.3"/>
+                            <line x1="68" y1="35" x2="96" y2="46" stroke="#FFFFFF" stroke-width="1.3"/>
+                            <line x1="164" y1="20" x2="124" y2="38" stroke="#FFFFFF" stroke-width="1.3"/>
+                            <line x1="158" y1="28" x2="124" y2="42" stroke="#FFFFFF" stroke-width="1.3"/>
+                            <line x1="152" y1="35" x2="124" y2="46" stroke="#FFFFFF" stroke-width="1.3"/>
+                            <path d="M101,34 L119,34 L116,54 L110,60 L104,54 Z"/>
+                            <line x1="106" y1="48" x2="106" y2="57" stroke="#FFFFFF" stroke-width="1"/>
+                            <line x1="110" y1="48" x2="110" y2="59" stroke="#FFFFFF" stroke-width="1"/>
+                            <line x1="114" y1="48" x2="114" y2="57" stroke="#FFFFFF" stroke-width="1"/>
+                            <path d="M104,34 C102,26 105,21 111,21 C115,21 117,24 117,28 L114,34 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/>
+                            <path d="M104,24 L98,27 L104,29 Z" fill="#E5A93B" stroke="#1A1A1A" stroke-width="0.8"/>
+                            <circle cx="108" cy="25" r="1.2" fill="#1A1A1A"/>
+                        </g>
+
+                        <defs>
+                            <clipPath id="shieldClip">
+                                <path d="M52,40 L110,60 L168,40 L180,62 C168,72 168,88 178,100 C172,145 142,175 110,188 C78,175 48,145 42,100 C52,88 52,72 40,62 Z"/>
+                            </clipPath>
+                        </defs>
+
+                        <g clip-path="url(#shieldClip)">
+                            <rect x="30" y="35" width="80" height="160" fill="#5BB5E5"/>
+                            <rect x="110" y="35" width="80" height="160" fill="#FFFFFF"/>
+                            <g stroke="#F7D51D" stroke-width="3.2" stroke-linecap="round">
+                                <line x1="88" y1="158" x2="72" y2="126"/>
+                                <line x1="99" y1="154" x2="92" y2="132"/>
+                                <line x1="110" y1="152" x2="110" y2="122"/>
+                                <line x1="121" y1="154" x2="128" y2="132"/>
+                                <line x1="132" y1="158" x2="148" y2="126"/>
+                            </g>
+                            <circle cx="110" cy="184" r="24" fill="#F7D51D" stroke="#1A1A1A" stroke-width="2.2"/>
+                        </g>
+
+                        <path d="M52,40 L110,60 L168,40 L180,62 C168,72 168,88 178,100 C172,145 142,175 110,188 C78,175 48,145 42,100 C52,88 52,72 40,62 Z"
+                              fill="none" stroke="#1A1A1A" stroke-width="3.2" stroke-linejoin="round"/>
+
+                        <text x="77" y="65" transform="rotate(24, 77, 65)" text-anchor="middle"
+                              font-family="Montserrat, sans-serif" font-weight="800" font-size="11.5" fill="#1A1A1A" letter-spacing="0.5">
+                            UNIDAD
+                        </text>
+                        <text x="143" y="64" transform="rotate(-24, 143, 64)" text-anchor="middle"
+                              font-family="Montserrat, sans-serif" font-weight="800" font-size="10.2" fill="#1A1A1A" letter-spacing="0.3">
+                            EDUCATIVA
+                        </text>
+
+                        <text x="81" y="108" text-anchor="middle" font-family="'UnifrakturMaguntia', Georgia, serif" font-size="21" fill="#1A1A1A">
+                            Jatum
+                        </text>
+                        <text x="141" y="108" text-anchor="middle" font-family="'UnifrakturMaguntia', Georgia, serif" font-size="21" fill="#1A1A1A">
+                            Pampa
+                        </text>
+
+                        <!-- Cintas inferiores curvas -->
+                        <path d="M32,118 C42,155 70,180 104,193 L100,204 C62,188 33,160 22,122 Z" fill="#D52B1E" stroke="#1A1A1A" stroke-width="1.5"/>
+                        <path d="M35,122 C45,157 72,181 103,194 L101,201 C66,186 38,160 27,125 Z" fill="#F9E300"/>
+                        <path d="M38,126 C48,159 73,182 102,195 L100,203 C65,188 37,162 25,127 Z" fill="#007934"/>
+
+                        <path d="M188,118 C178,155 150,180 116,193 L120,204 C158,188 187,160 198,122 Z" fill="#007934" stroke="#1A1A1A" stroke-width="1.5"/>
+                        <path d="M185,122 C175,157 148,181 117,194 L119,201 C154,186 182,160 193,125 Z" fill="#FFFFFF"/>
+                        <path d="M182,126 C172,159 147,182 118,195 L120,203 C155,188 183,162 195,127 Z" fill="#007934"/>
+
+                        <defs>
+                            <path id="leftRibbonText" d="M33,134 C46,166 70,186 98,198"/>
+                            <path id="rightRibbonText" d="M124,197 C152,185 174,165 186,134"/>
+                        </defs>
+                        <text font-family="Montserrat, sans-serif" font-weight="800" font-size="8.6" fill="#1A1A1A" letter-spacing="0.6">
+                            <textPath href="#leftRibbonText" startOffset="8%">DISCIPLINA</textPath>
+                        </text>
+                        <text font-family="Montserrat, sans-serif" font-weight="800" font-size="8.6" fill="#FFFFFF" letter-spacing="0.8">
+                            <textPath href="#rightRibbonText" startOffset="14%">ESTUDIO</textPath>
+                        </text>
+
+                        <circle cx="110" cy="197" r="9.5" fill="#7B3F1D" stroke="#1A1A1A" stroke-width="1.5"/>
+                        <text x="110" y="201" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="11" fill="#1A1A1A">Y</text>
+                    </svg>
+                </div>
+
+                <span class="mt-4 px-4 py-1.5 rounded-full bg-ivory-50/95 border border-gold-400/70 text-ink-800 font-sans text-xs font-medium tracking-wider uppercase shadow-sm group-hover:bg-gold-400 group-hover:text-white transition-colors">
+                    <i class="fa-solid fa-hand-pointer mr-1.5 text-terracotta-500 group-hover:text-white"></i>Toca el sello para abrir
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA 2: TARJETA PRINCIPAL DE INVITACIÓN                           -->
+    <!-- ===================================================================== -->
+    <main id="invitation-main" class="hidden min-h-screen py-8 px-3 sm:px-6 flex flex-col items-center justify-center">
+        
+        <!-- TARJETA PRINCIPAL -->
+        <article id="invitation-card" class="card-reveal cotton-paper relative w-full max-w-[540px] rounded-xl shadow-[0_20px_55px_rgba(53,47,43,0.18)] border border-ivory-300 overflow-hidden my-2">
+            
+            <!-- DOBLE MARCO GEOMÉTRICO DORADO FINO LIGERAMENTE INCLINADO/SUPERPUESTO -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 540 780" preserveAspectRatio="none">
+                <polygon points="44,58 476,46 496,718 64,730" fill="none" stroke="#C5A059" stroke-width="1.5" stroke-opacity="0.85"/>
+                <polygon points="62,46 496,62 478,732 44,716" fill="none" stroke="#C5A059" stroke-width="1.5" stroke-opacity="0.85"/>
+            </svg>
+
+            <!-- ARREGLO FLORAL ACUARELA ESQUINA SUPERIOR IZQUIERDA -->
+            <svg class="absolute -top-2 -left-2 w-40 h-44 sm:w-48 sm:h-52 pointer-events-none z-20" viewBox="0 0 220 240" fill="none">
+                <defs>
+                    <radialGradient id="pinkPetal1" cx="40%" cy="40%" r="65%">
+                        <stop offset="0%" stop-color="#F9D5D3"/>
+                        <stop offset="65%" stop-color="#E7A5A1"/>
+                        <stop offset="100%" stop-color="#C97B76"/>
+                    </radialGradient>
+                    <radialGradient id="burgundyPetal1" cx="35%" cy="35%" r="70%">
+                        <stop offset="0%" stop-color="#B95854"/>
+                        <stop offset="60%" stop-color="#8A3432"/>
+                        <stop offset="100%" stop-color="#5E1F1E"/>
+                    </radialGradient>
+                    <linearGradient id="sageLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#B7C4B1"/>
+                        <stop offset="100%" stop-color="#8A9B83"/>
+                    </linearGradient>
+                    <linearGradient id="beigeLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#E8DDD0"/>
+                        <stop offset="100%" stop-color="#C9B8A3"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Hojas verde salvia y beige de fondo -->
+                <path d="M55,68 C35,45 32,20 42,8 C54,22 62,45 64,66 Z" fill="url(#sageLeaf)" opacity="0.85"/>
+                <path d="M48,88 C22,82 8,92 4,104 C18,108 38,102 52,92 Z" fill="url(#sageLeaf)" opacity="0.8"/>
+                <path d="M85,55 C95,30 112,18 126,16 C122,32 106,48 88,58 Z" fill="url(#beigeLeaf)" opacity="0.85"/>
+                <path d="M85,62 Q135,52 178,42" stroke="#9B8E7E" stroke-width="1.4" fill="none"/>
+                <ellipse cx="122" cy="46" rx="10" ry="5" transform="rotate(-25 122 46)" fill="url(#beigeLeaf)"/>
+                <ellipse cx="145" cy="40" rx="11" ry="5.5" transform="rotate(-20 145 40)" fill="url(#beigeLeaf)"/>
+                <ellipse cx="168" cy="38" rx="10" ry="5" transform="rotate(-10 168 38)" fill="url(#beigeLeaf)"/>
+                <ellipse cx="136" cy="56" rx="9" ry="4.5" transform="rotate(15 136 56)" fill="url(#beigeLeaf)"/>
+                <ellipse cx="158" cy="52" rx="9" ry="4.5" transform="rotate(10 158 52)" fill="url(#beigeLeaf)"/>
+                <path d="M46,130 Q36,168 34,205" stroke="#B59F88" stroke-width="1.2" fill="none"/>
+                <ellipse cx="32" cy="162" rx="4" ry="11" transform="rotate(12 32 162)" fill="url(#beigeLeaf)" opacity="0.8"/>
+                <ellipse cx="44" cy="175" rx="4" ry="12" transform="rotate(-14 44 175)" fill="url(#beigeLeaf)" opacity="0.8"/>
+                <ellipse cx="35" cy="194" rx="3.5" ry="11" transform="rotate(5 35 194)" fill="url(#beigeLeaf)" opacity="0.8"/>
+
+                <!-- Flor Borgoña/Terracota oscura inferior -->
+                <g transform="translate(52, 118)">
+                    <ellipse cx="-16" cy="6" rx="18" ry="12" transform="rotate(-20 -16 6)" fill="url(#burgundyPetal1)"/>
+                    <ellipse cx="16" cy="4" rx="18" ry="12" transform="rotate(20 16 4)" fill="url(#burgundyPetal1)"/>
+                    <ellipse cx="-8" cy="18" rx="15" ry="13" transform="rotate(15 -8 18)" fill="#7A2A28"/>
+                    <ellipse cx="10" cy="16" rx="15" ry="13" transform="rotate(-15 10 16)" fill="#963B38"/>
+                    <ellipse cx="0" cy="4" rx="16" ry="14" fill="url(#burgundyPetal1)"/>
+                    <circle cx="0" cy="6" r="5" fill="#4A1514"/>
+                </g>
+
+                <!-- Flor Principal Rosa Palo estilo acuarela -->
+                <g transform="translate(72, 72)">
+                    <ellipse cx="0" cy="-24" rx="16" ry="22" fill="url(#pinkPetal1)" opacity="0.92"/>
+                    <ellipse cx="23" cy="-8" rx="22" ry="15" transform="rotate(15 23 -8)" fill="url(#pinkPetal1)" opacity="0.92"/>
+                    <ellipse cx="15" cy="20" rx="17" ry="21" transform="rotate(-25 15 20)" fill="url(#pinkPetal1)" opacity="0.9"/>
+                    <ellipse cx="-16" cy="19" rx="17" ry="21" transform="rotate(25 -16 19)" fill="url(#pinkPetal1)" opacity="0.9"/>
+                    <ellipse cx="-23" cy="-8" rx="22" ry="15" transform="rotate(-15 -23 -8)" fill="url(#pinkPetal1)" opacity="0.92"/>
+                    <path d="M0,-4 L0,-34 M4,-2 L28,-12 M3,3 L18,26 M-3,3 L-18,26 M-4,-2 L-28,-12" stroke="#B86B67" stroke-width="0.6" opacity="0.55"/>
+                    <circle cx="0" cy="0" r="7" fill="#9E4A46"/>
+                    <circle cx="0" cy="0" r="4" fill="#F2D1A0"/>
+                </g>
+            </svg>
+
+            <!-- ARREGLO FLORAL ACUARELA ESQUINA INFERIOR DERECHA -->
+            <svg class="absolute -bottom-2 -right-2 w-44 h-44 sm:w-52 sm:h-52 pointer-events-none z-20" viewBox="0 0 240 220" fill="none">
+                <path d="M165,165 C185,188 182,208 168,216 C158,202 156,182 165,165 Z" fill="url(#sageLeaf)" opacity="0.85"/>
+                <path d="M185,148 C210,152 226,144 234,132 C218,126 198,132 185,148 Z" fill="url(#sageLeaf)" opacity="0.82"/>
+                <path d="M192,128 Q198,82 204,42" stroke="#9B8E7E" stroke-width="1.4" fill="none"/>
+                <ellipse cx="188" cy="96" rx="5.5" ry="11" transform="rotate(-15 188 96)" fill="url(#beigeLeaf)"/>
+                <ellipse cx="206" cy="82" rx="5.5" ry="11" transform="rotate(15 206 82)" fill="url(#beigeLeaf)"/>
+                <ellipse cx="192" cy="64" rx="5" ry="10" transform="rotate(-10 192 64)" fill="url(#beigeLeaf)"/>
+                <ellipse cx="204" cy="48" rx="5" ry="10" transform="rotate(8 204 48)" fill="url(#beigeLeaf)"/>
+                <path d="M126,174 Q86,178 48,180" stroke="#B59F88" stroke-width="1.2" fill="none"/>
+                <ellipse cx="94" cy="170" rx="12" ry="4" transform="rotate(-10 94 170)" fill="url(#beigeLeaf)" opacity="0.85"/>
+                <ellipse cx="78" cy="184" rx="12" ry="4" transform="rotate(12 78 184)" fill="url(#beigeLeaf)" opacity="0.85"/>
+                <ellipse cx="58" cy="178" rx="11" ry="3.5" fill="url(#beigeLeaf)" opacity="0.85"/>
+
+                <g transform="translate(132, 156)">
+                    <ellipse cx="-18" cy="4" rx="20" ry="14" transform="rotate(-15 -18 4)" fill="url(#burgundyPetal1)"/>
+                    <ellipse cx="12" cy="-10" rx="18" ry="13" transform="rotate(25 12 -10)" fill="url(#burgundyPetal1)"/>
+                    <ellipse cx="-6" cy="18" rx="17" ry="13" fill="#7A2A28"/>
+                    <ellipse cx="12" cy="14" rx="16" ry="13" fill="#963B38"/>
+                    <ellipse cx="-2" cy="2" rx="17" ry="15" fill="url(#burgundyPetal1)"/>
+                    <circle cx="-2" cy="4" r="5" fill="#4A1514"/>
+                </g>
+
+                <g transform="translate(174, 134)">
+                    <ellipse cx="0" cy="-25" rx="17" ry="23" fill="url(#pinkPetal1)" opacity="0.93"/>
+                    <ellipse cx="24" cy="-7" rx="23" ry="16" transform="rotate(15 24 -7)" fill="url(#pinkPetal1)" opacity="0.93"/>
+                    <ellipse cx="15" cy="21" rx="18" ry="22" transform="rotate(-25 15 21)" fill="url(#pinkPetal1)" opacity="0.92"/>
+                    <ellipse cx="-17" cy="20" rx="18" ry="22" transform="rotate(25 -17 20)" fill="url(#pinkPetal1)" opacity="0.92"/>
+                    <ellipse cx="-24" cy="-7" rx="23" ry="16" transform="rotate(-15 -24 -7)" fill="url(#pinkPetal1)" opacity="0.93"/>
+                    <path d="M0,-4 L0,-36 M4,-2 L30,-12 M3,3 L19,28 M-3,3 L-19,28 M-4,-2 L-30,-12" stroke="#B86B67" stroke-width="0.6" opacity="0.55"/>
+                    <circle cx="0" cy="0" r="7.5" fill="#9E4A46"/>
+                    <circle cx="0" cy="0" r="4" fill="#F2D1A0"/>
+                </g>
+            </svg>
+
+            <!-- ============================================================= -->
+            <!-- CONTENIDO TEXTUAL CENTRAL                                     -->
+            <!-- ============================================================= -->
+            <div class="relative z-20 px-9 sm:px-14 pt-12 pb-14 text-center flex flex-col items-center">
+                
+                <!-- "Invitación :" en la parte superior derecha -->
+                <div class="w-full text-right pr-2 sm:pr-4 mb-1">
+                    <span class="font-playfair italic text-gold-600 text-lg sm:text-xl tracking-wide">
+                        Invitación :
+                    </span>
+                </div>
+
+                <!-- Ícono central de Birrete en color Terracota (#C85A53) -->
+                <div class="my-2">
+                    <svg class="w-28 h-20 sm:w-32 sm:h-24 mx-auto text-terracotta-500 drop-shadow-xs" viewBox="0 0 160 110" fill="currentColor">
+                        <polygon points="80,12 152,40 80,68 8,40"/>
+                        <path d="M40,56 L40,78 C40,91 120,91 120,78 L120,56 L80,72 Z"/>
+                        <path d="M80,40 L32,48 L32,86" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <ellipse cx="32" cy="91" rx="4.5" ry="9"/>
+                    </svg>
+                </div>
+
+                <!-- Línea fina dorada divisoria -->
+                <div class="w-44 sm:w-52 h-[1px] bg-gold-400/75 my-2"></div>
+
+                <!-- Texto de invitación -->
+                <p class="font-serif text-ink-800 text-[15px] sm:text-[17px] leading-snug max-w-[310px] mt-1">
+                    Con gran alegría, tengo el honor de invitarte a ser parte de un momento muy especial de mi vida.
+                </p>
+
+                <!-- Línea fina dorada divisoria -->
+                <div class="w-56 sm:w-64 h-[1px] bg-gold-400/75 mt-3 mb-2"></div>
+
+                <!-- Nombre destacado en caligrafía fina dorada (#B5945B) -->
+                <h1 class="font-script text-[44px] sm:text-[54px] text-gold-500 leading-none py-1.5 select-all">
+                    Griselda Merida Vidal
+                </h1>
+
+                <!-- Subtexto -->
+                <p class="font-serif text-ink-800 text-[15px] sm:text-[17px] mt-1">
+                    Acompañame a celebrar mi acto de graduación de la
+                </p>
+
+                <!-- Título: Promo 2026 -->
+                <h2 class="font-playfair italic text-terracotta-400 text-4xl sm:text-[42px] font-medium tracking-wide mt-1 mb-3">
+                    Promo 2026
+                </h2>
+
+                <!-- BLOQUE DE FECHA Y HORA: Viernes | 11 | 3:00 pm / Diciembre -->
+                <div class="w-full max-w-[320px] grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 my-1">
+                    <!-- Columna Izquierda: Viernes -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full h-[1px] bg-gold-400/80 mb-1.5"></div>
+                        <span class="font-serif text-ink-800 text-lg sm:text-xl font-medium">Viernes</span>
+                        <div class="w-full h-[1px] bg-gold-400/80 mt-1.5"></div>
+                    </div>
+
+                    <!-- Columna Central: 11 grande con líneas verticales doradas -->
+                    <div class="px-3 sm:px-4 border-x border-gold-400/85 flex items-center justify-center">
+                        <span class="font-playfair italic font-bold text-terracotta-500 text-5xl sm:text-6xl leading-none">
+                            11
+                        </span>
+                    </div>
+
+                    <!-- Columna Derecha: 3:00 pm -->
+                    <div class="flex flex-col items-center">
+                        <div class="w-full h-[1px] bg-gold-400/80 mb-1.5"></div>
+                        <span class="font-serif text-ink-800 text-lg sm:text-xl font-medium">3:00 pm</span>
+                        <div class="w-full h-[1px] bg-gold-400/80 mt-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- Mes: Diciembre -->
+                <p class="font-serif font-semibold text-ink-800 text-xl sm:text-2xl tracking-wide mt-1">
+                    Diciembre
+                </p>
+
+                <!-- Lugar del Evento -->
+                <div class="mt-2 font-serif text-ink-800 text-[15px] sm:text-[17px] leading-snug">
+                    <p>Que se llevará a cabo en la</p>
+                    <p class="font-semibold">Unidad Educativa</p>
+                    <p class="font-semibold">Jatum Pampa</p>
+                </div>
+
+                <!-- Emblema institucional discreto en la base de la tarjeta -->
+                <div class="mt-4 opacity-80 flex flex-col items-center" title="Unidad Educativa Jatum Pampa">
+                    <svg viewBox="0 0 220 220" class="w-11 h-11">
+                        <g fill="#4A433D">
+                            <path d="M108,36 L40,12 L52,21 L44,23 L58,30 L52,33 L68,38 L64,41 L82,45 L108,52 Z"/>
+                            <path d="M112,36 L180,12 L168,21 L176,23 L162,30 L168,33 L152,38 L156,41 L138,45 L112,52 Z"/>
+                            <path d="M101,34 L119,34 L116,54 L110,60 L104,54 Z"/>
+                            <circle cx="110" cy="27" r="6" fill="#FAF7F2" stroke="#4A433D" stroke-width="1.5"/>
+                        </g>
+                        <path d="M52,40 L110,60 L168,40 L180,62 C168,72 168,88 178,100 C172,145 142,175 110,188 C78,175 48,145 42,100 C52,88 52,72 40,62 Z"
+                              fill="#FAF7F2" stroke="#C5A059" stroke-width="3.5"/>
+                        <line x1="110" y1="60" x2="110" y2="188" stroke="#C5A059" stroke-width="1.5"/>
+                        <path d="M90,182 A20,20 0 0,1 130,182" fill="#DFC58E"/>
+                        <text x="110" y="114" text-anchor="middle" font-family="'UnifrakturMaguntia', serif" font-size="22" fill="#4A433D">J P</text>
+                    </svg>
+                </div>
+            </div>
+        </article>
+
+        <!-- ================================================================= -->
+        <!-- SECCIÓN INTERACTIVA ARMONIOSA DEBAJO DE LA TARJETA                -->
+        <!-- ================================================================= -->
+        <section class="w-full max-w-[540px] mt-4 space-y-3.5 px-1">
+            
+            <!-- 1. Cuenta Regresiva al Viernes 11 de Diciembre de 2026 - 15:00 -->
+            <div class="cotton-paper rounded-2xl border border-gold-400/50 p-4 shadow-md text-center">
+                <p class="font-playfair italic text-gold-600 text-sm sm:text-base mb-2.5">
+                    Faltan para este gran momento
+                </p>
+                <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mx-auto">
+                    <div class="bg-ivory-200/80 border border-gold-400/40 rounded-xl py-2 px-1">
+                        <span id="cd-days" class="block font-playfair font-bold text-xl sm:text-2xl text-terracotta-500">00</span>
+                        <span class="text-[10px] sm:text-xs font-sans uppercase tracking-wider text-ink-700">Días</span>
+                    </div>
+                    <div class="bg-ivory-200/80 border border-gold-400/40 rounded-xl py-2 px-1">
+                        <span id="cd-hours" class="block font-playfair font-bold text-xl sm:text-2xl text-terracotta-500">00</span>
+                        <span class="text-[10px] sm:text-xs font-sans uppercase tracking-wider text-ink-700">Horas</span>
+                    </div>
+                    <div class="bg-ivory-200/80 border border-gold-400/40 rounded-xl py-2 px-1">
+                        <span id="cd-minutes" class="block font-playfair font-bold text-xl sm:text-2xl text-terracotta-500">00</span>
+                        <span class="text-[10px] sm:text-xs font-sans uppercase tracking-wider text-ink-700">Min</span>
+                    </div>
+                    <div class="bg-ivory-200/80 border border-gold-400/40 rounded-xl py-2 px-1">
+                        <span id="cd-seconds" class="block font-playfair font-bold text-xl sm:text-2xl text-terracotta-500">00</span>
+                        <span class="text-[10px] sm:text-xs font-sans uppercase tracking-wider text-ink-700">Seg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Botones de Acción: Confirmar Asistencia con Like, Ubicación Google Maps, Calendario y Compartir -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                
+                <!-- Tarjeta Directa de Confirmación con un solo toque ("Like / ¡Ahí estaré!") -->
+                <div class="sm:col-span-2 cotton-paper rounded-2xl border border-gold-400/60 p-4 shadow-md text-center relative overflow-hidden">
+                    <p class="font-serif text-ink-700 text-sm sm:text-base mb-2.5">
+                        Tu presencia en el acto es mi mayor alegría. Confirma con un toque:
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                        <button id="like-attend-btn" onclick="toggleAttendanceLike(event)"
+                            class="w-full sm:w-auto flex-1 py-3.5 px-6 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-sans font-semibold text-xs sm:text-sm tracking-wider uppercase shadow-md border border-terracotta-400 transition-all transform active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer">
+                            <i id="like-heart-icon" class="fa-regular fa-heart text-lg transition-transform"></i>
+                            <span id="like-btn-text">¡Ahí estaré! (Dar Like)</span>
+                            <span id="like-counter-badge" class="ml-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white font-bold text-xs">
+                                18
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Mensaje cálido de agradecimiento + opción rápida y voluntaria de dejar su nombre -->
+                    <div id="like-thanks-box" class="hidden mt-3 pt-2.5 border-t border-gold-400/35 text-center transition-all">
+                        <p class="font-playfair italic text-terracotta-600 text-sm sm:text-base font-medium">
+                            <i class="fa-solid fa-sparkles text-gold-500 mr-1"></i>
+                            ¡Gracias por confirmar tu compañía en este día tan especial!
+                        </p>
+                        <div class="mt-2 flex items-center justify-center gap-1.5 max-w-xs mx-auto">
+                            <input type="text" id="quick-guest-name" maxlength="40" placeholder="Tu nombre (opcional)"
+                                class="flex-1 px-3 py-1.5 rounded-xl bg-white/90 border border-gold-400/50 focus:border-terracotta-400 focus:outline-none text-xs font-sans text-ink-800">
+                            <button type="button" onclick="saveOptionalGuestName()"
+                                class="px-3 py-1.5 rounded-xl bg-ivory-200 hover:bg-gold-300/40 text-ink-800 border border-gold-400/50 font-sans font-semibold text-xs transition-colors cursor-pointer">
+                                Guardar
+                            </button>
+                        </div>
+                        <p id="saved-guest-tag" class="hidden mt-1.5 text-[11px] font-sans text-gold-600 font-medium"></p>
+                    </div>
+                </div>
+
+                <!-- Botón Ver Ubicación (Enlace directo Google Maps + Modal informativo) -->
+                <div class="flex rounded-2xl overflow-hidden shadow-sm border border-gold-400/70 bg-ivory-50">
+                    <a href="https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A" target="_blank" rel="noopener noreferrer"
+                        class="flex-1 py-3 px-3.5 hover:bg-ivory-200 text-ink-800 font-sans font-semibold text-xs tracking-wide uppercase transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-location-dot text-terracotta-500 text-sm"></i>
+                        ¿Cómo llegar?
+                    </a>
+                    <button onclick="openModal('map-modal')" title="Ver detalles de ubicación"
+                        class="px-3.5 bg-ivory-200/70 hover:bg-gold-300/40 text-gold-600 border-l border-gold-400/40 transition-colors flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </button>
+                </div>
+
+                <!-- Botón Agendar en Calendario (.ics) -->
+                <button onclick="downloadICS()"
+                    class="w-full py-3 px-4 rounded-2xl bg-ivory-50 hover:bg-ivory-200 text-ink-800 font-sans font-semibold text-xs tracking-wide uppercase shadow-sm border border-gold-400/70 transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-regular fa-calendar-plus text-gold-600 text-sm"></i>
+                    Agendar en Calendario
+                </button>
+
+                <!-- Botón Compartir Invitación -->
+                <button onclick="shareInvitation()"
+                    class="sm:col-span-2 w-full py-2.5 px-4 rounded-2xl bg-ivory-50/90 hover:bg-ivory-200 text-ink-700 font-sans font-medium text-xs tracking-wide uppercase shadow-xs border border-gold-400/50 transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-share-nodes text-terracotta-500 text-sm"></i>
+                    Compartir invitación
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE DETALLES DE UBICACIÓN Y ENLACE EXACTO GOOGLE MAPS            -->
+    <!-- ===================================================================== -->
+    <div id="map-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-900/60 backdrop-blur-xs">
+        <div class="cotton-paper w-full max-w-md rounded-3xl border-2 border-gold-400 shadow-2xl p-6 relative text-center">
+            <button onclick="closeModal('map-modal')" aria-label="Cerrar"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full bg-ivory-200 hover:bg-terracotta-500 hover:text-white text-ink-700 flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-full bg-terracotta-500/10 text-terracotta-500 border border-terracotta-400/40 flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-map-location-dot text-xl"></i>
+            </div>
+
+            <h3 class="font-playfair font-bold text-xl text-ink-800">Unidad Educativa Jatum Pampa</h3>
+            <p class="font-serif text-base text-ink-700 mt-1">
+                Acto de Graduación — Promo 2026<br>
+                Viernes 11 de Diciembre • 3:00 pm
+            </p>
+
+            <div class="my-4 p-3.5 rounded-2xl bg-ivory-200/80 border border-gold-400/40 text-xs font-sans text-ink-700 space-y-1">
+                <p class="font-semibold text-ink-900">Enlace de ubicación oficial:</p>
+                <p class="text-gold-600 break-all">https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <a href="https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A" target="_blank" rel="noopener noreferrer"
+                    class="flex-1 py-3 px-4 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-sans font-semibold text-xs tracking-wider uppercase shadow transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-diamond-turn-right"></i> Abrir Google Maps
+                </a>
+                <button onclick="copyMapLink()"
+                    class="py-3 px-4 rounded-xl bg-ivory-200 hover:bg-gold-300/40 text-ink-800 font-sans font-semibold text-xs border border-gold-400/60 transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-regular fa-copy"></i> Copiar enlace
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIÓN (Reemplaza alert()) -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+        <div class="bg-ink-900 text-ivory-50 border border-gold-400 px-5 py-2.5 rounded-full shadow-xl flex items-center gap-2 font-sans text-xs sm:text-sm">
+            <i class="fa-solid fa-circle-check text-gold-400"></i>
+            <span id="toast-message">Notificación</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 1. GENERACIÓN DE PÉTALOS Y DESTELLOS SUAVES EN PANTALLA
+         */
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            if (!container) return;
+
+            container.innerHTML = '';
+            const colors = [
+                'rgba(231, 165, 161, 0.55)',
+                'rgba(200, 90, 83, 0.35)',
+                'rgba(197, 160, 89, 0.45)',
+                'rgba(249, 213, 211, 0.65)'
+            ];
+
+            for (let i = 0; i < 18; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                const size = 8 + Math.random() * 9;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size * 0.7}px`;
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.backgroundColor = colors[i % colors.length];
+                petal.style.animationDuration = `${11 + Math.random() * 11}s`;
+                petal.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(petal);
+            }
+        }
+
+        /**
+         * 2. APERTURA Y CIERRE DEL SOBRE INTERACTIVO
+         */
+        let isEnvelopeOpen = false;
+
+        function openEnvelope() {
+            if (isEnvelopeOpen) return;
+            isEnvelopeOpen = true;
+
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const envelopeWrapper = document.getElementById('envelope-wrapper');
+            const invitationMain = document.getElementById('invitation-main');
+            const invitationCard = document.getElementById('invitation-card');
+            const recloseBtn = document.getElementById('reclose-btn');
+
+            // Iniciar melodía instrumental "Saber que se puede" al abrir
+            startMusicIfNotPlaying();
+
+            // Levantar solapa y asomar tarjeta
+            envelopeWrapper.classList.add('envelope-opening');
+
+            // Desvanecer sobre y mostrar invitación completa
+            setTimeout(() => {
+                envelopeScreen.classList.add('envelope-fade-out');
+            }, 550);
+
+            setTimeout(() => {
+                envelopeScreen.style.display = 'none';
+                invitationMain.classList.remove('hidden');
+                recloseBtn.classList.remove('hidden');
+                recloseBtn.classList.add('flex');
+
+                requestAnimationFrame(() => {
+                    invitationCard.classList.add('visible');
+                });
+            }, 1150);
+        }
+
+        function closeEnvelope() {
+            if (!isEnvelopeOpen) return;
+            isEnvelopeOpen = false;
+
+            const envelopeScreen = document.getElementById('envelope-screen');
+            const envelopeWrapper = document.getElementById('envelope-wrapper');
+            const invitationMain = document.getElementById('invitation-main');
+            const invitationCard = document.getElementById('invitation-card');
+            const recloseBtn = document.getElementById('reclose-btn');
+
+            invitationCard.classList.remove('visible');
+            invitationMain.classList.add('hidden');
+            recloseBtn.classList.add('hidden');
+            recloseBtn.classList.remove('flex');
+
+            envelopeWrapper.classList.remove('envelope-opening');
+            envelopeScreen.classList.remove('envelope-fade-out');
+            envelopeScreen.style.display = 'flex';
+        }
+
+        document.getElementById('envelope-wrapper').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        /**
+         * 3. CUENTA REGRESIVA EN TIEMPO REAL: Viernes 11 de Diciembre de 2026 - 3:00 PM (15:00)
+         */
+        const targetDate = new Date('2026-12-11T15:00:00-04:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        /**
+         * 4. MÚSICA INSTRUMENTAL AMBIENTAL: "SABER QUE SE PUEDE" (Diego Torres)
+         */
+        let isMusicPlaying = false;
+        let melodySynth = null;
+        let chordSynth = null;
+        let bassSynth = null;
+        let songPart = null;
+
+        async function initAudio() {
+            if (melodySynth) return;
+            await Tone.start();
+
+            const reverb = new Tone.Reverb({ decay: 2.8, wet: 0.35 }).toDestination();
+
+            melodySynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: 'triangle' },
+                envelope: { attack: 0.04, decay: 0.35, sustain: 0.45, release: 1.2 },
+                volume: -10
+            }).connect(reverb);
+
+            chordSynth = new Tone.PolySynth(Tone.Synth, {
+                oscillator: { type: 'sine' },
+                envelope: { attack: 0.08, decay: 0.5, sustain: 0.4, release: 1.5 },
+                volume: -17
+            }).connect(reverb);
+
+            bassSynth = new Tone.Synth({
+                oscillator: { type: 'sine' },
+                envelope: { attack: 0.05, decay: 0.3, sustain: 0.5, release: 0.8 },
+                volume: -15
+            }).connect(reverb);
+
+            const events = [
+                // Compás 1: C ("Sa-ber que se pue-de...")
+                { time: '0:0:0', chord: ['C4', 'E4', 'G4'], bass: 'C2', note: 'G4', dur: '8n' },
+                { time: '0:0:2', note: 'A4', dur: '8n' },
+                { time: '0:1:0', note: 'C5', dur: '8n' },
+                { time: '0:1:2', note: 'D5', dur: '8n' },
+                { time: '0:2:0', chord: ['C4', 'E4', 'G4'], bass: 'G2', note: 'E5', dur: '4n' },
+                { time: '0:3:0', note: 'D5', dur: '8n' },
+                { time: '0:3:2', note: 'C5', dur: '8n' },
+
+                // Compás 2: G/B ("que-rer que se pue-da...")
+                { time: '1:0:0', chord: ['B3', 'D4', 'G4'], bass: 'B1', note: 'D5', dur: '4n.' },
+                { time: '1:1:2', note: 'B4', dur: '8n' },
+                { time: '1:2:0', chord: ['B3', 'D4', 'G4'], bass: 'D2', note: 'G4', dur: '8n' },
+                { time: '1:2:2', note: 'A4', dur: '8n' },
+                { time: '1:3:0', note: 'B4', dur: '8n' },
+                { time: '1:3:2', note: 'C5', dur: '8n' },
+
+                // Compás 3: Am ("qui-tar-se los mie-dos...")
+                { time: '2:0:0', chord: ['A3', 'C4', 'E4'], bass: 'A1', note: 'C5', dur: '4n' },
+                { time: '2:1:0', note: 'B4', dur: '8n' },
+                { time: '2:1:2', note: 'A4', dur: '8n' },
+                { time: '2:2:0', chord: ['A3', 'C4', 'E4'], bass: 'E2', note: 'E4', dur: '4n' },
+                { time: '2:3:0', note: 'G4', dur: '8n' },
+                { time: '2:3:2', note: 'A4', dur: '8n' },
+
+                // Compás 4: Em ("sa-car-los a-fue-ra...")
+                { time: '3:0:0', chord: ['G3', 'B3', 'E4'], bass: 'E1', note: 'B4', dur: '4n.' },
+                { time: '3:1:2', note: 'G4', dur: '8n' },
+                { time: '3:2:0', chord: ['G3', 'B3', 'E4'], bass: 'B1', note: 'E4', dur: '4n' },
+                { time: '3:3:0', note: 'G4', dur: '8n' },
+                { time: '3:3:2', note: 'A4', dur: '8n' },
+
+                // Compás 5: F ("pin-tar-se la ca-ra...")
+                { time: '4:0:0', chord: ['F3', 'A3', 'C4'], bass: 'F1', note: 'A4', dur: '8n' },
+                { time: '4:0:2', note: 'A4', dur: '8n' },
+                { time: '4:1:0', note: 'B4', dur: '8n' },
+                { time: '4:1:2', note: 'C5', dur: '8n' },
+                { time: '4:2:0', chord: ['F3', 'A3', 'C4'], bass: 'C2', note: 'C5', dur: '4n' },
+                { time: '4:3:0', note: 'B4', dur: '8n' },
+                { time: '4:3:2', note: 'A4', dur: '8n' },
+
+                // Compás 6: C/E ("co-lor es-pe-ran-za...")
+                { time: '5:0:0', chord: ['E3', 'G3', 'C4'], bass: 'E1', note: 'G4', dur: '8n' },
+                { time: '5:0:2', note: 'G4', dur: '8n' },
+                { time: '5:1:0', note: 'A4', dur: '8n' },
+                { time: '5:1:2', note: 'C5', dur: '8n' },
+                { time: '5:2:0', chord: ['E3', 'G3', 'C4'], bass: 'G1', note: 'E5', dur: '4n' },
+                { time: '5:3:0', note: 'D5', dur: '8n' },
+                { time: '5:3:2', note: 'C5', dur: '8n' },
+
+                // Compás 7: Dm7 ("ten-tar al fu-tu-ro...")
+                { time: '6:0:0', chord: ['D3', 'F3', 'A3', 'C4'], bass: 'D1', note: 'D5', dur: '8n' },
+                { time: '6:0:2', note: 'C5', dur: '8n' },
+                { time: '6:1:0', note: 'A4', dur: '8n' },
+                { time: '6:1:2', note: 'F4', dur: '8n' },
+                { time: '6:2:0', chord: ['D3', 'F3', 'A3', 'C4'], bass: 'A1', note: 'A4', dur: '4n' },
+                { time: '6:3:0', note: 'C5', dur: '8n' },
+                { time: '6:3:2', note: 'D5', dur: '8n' },
+
+                // Compás 8: Gsus4 -> G ("con el co-ra-zón...")
+                { time: '7:0:0', chord: ['G3', 'C4', 'D4'], bass: 'G1', note: 'C5', dur: '4n' },
+                { time: '7:1:0', note: 'B4', dur: '4n' },
+                { time: '7:2:0', chord: ['G3', 'B3', 'D4'], bass: 'D2', note: 'G4', dur: '2n' }
+            ];
+
+            songPart = new Tone.Part((time, ev) => {
+                if (ev.chord) {
+                    chordSynth.triggerAttackRelease(ev.chord, '2n', time);
+                }
+                if (ev.bass) {
+                    bassSynth.triggerAttackRelease(ev.bass, '4n', time);
+                }
+                if (ev.note) {
+                    melodySynth.triggerAttackRelease(ev.note, ev.dur, time);
+                }
+            }, events);
+
+            songPart.loop = true;
+            songPart.loopEnd = '8:0:0';
+        }
+
+        async function startMusicIfNotPlaying() {
+            try {
+                if (!isMusicPlaying) {
+                    await initAudio();
+                    Tone.Transport.bpm.value = 104;
+                    Tone.Transport.start();
+                    songPart.start(0);
+                    isMusicPlaying = true;
+                    updateMusicButton();
+                }
+            } catch (e) {
+                console.warn('Audio en espera de interacción:', e);
+            }
+        }
+
+        async function toggleMusic() {
+            try {
+                if (!isMusicPlaying) {
+                    await startMusicIfNotPlaying();
+                    showToast('♪ "Saber que se puede" activada');
+                } else {
+                    songPart.stop();
+                    Tone.Transport.pause();
+                    isMusicPlaying = false;
+                    updateMusicButton();
+                    showToast('Música pausada');
+                }
+            } catch (e) {
+                showToast('Toca nuevamente para activar el sonido');
+            }
+        }
+
+        function updateMusicButton() {
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+            if (isMusicPlaying) {
+                icon.className = 'fa-solid fa-volume-high text-terracotta-500 animate-pulse';
+                label.textContent = 'Saber que se puede';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-terracotta-500';
+                label.textContent = 'Música';
+            }
+        }
+
+        /**
+         * 5. CONFIRMACIÓN DE ASISTENCIA CON LIKE, CALENDARIO (.ICS) Y COMPARTIR
+         */
+        const STORAGE_KEY_LIKED = 'griselda_promo2026_liked';
+        const STORAGE_KEY_COUNT = 'griselda_promo2026_like_count';
+        const STORAGE_KEY_NAME = 'griselda_promo2026_guest_name';
+
+        function initLikeState() {
+            const hasLiked = localStorage.getItem(STORAGE_KEY_LIKED) === 'true';
+            const storedCount = parseInt(localStorage.getItem(STORAGE_KEY_COUNT), 10);
+            const count = !isNaN(storedCount) ? storedCount : 18;
+            const savedName = localStorage.getItem(STORAGE_KEY_NAME) || '';
+
+            renderLikeUI(hasLiked, count, savedName);
+        }
+
+        function renderLikeUI(hasLiked, count, savedName) {
+            const btn = document.getElementById('like-attend-btn');
+            const icon = document.getElementById('like-heart-icon');
+            const text = document.getElementById('like-btn-text');
+            const badge = document.getElementById('like-counter-badge');
+            const thanksBox = document.getElementById('like-thanks-box');
+            const nameInput = document.getElementById('quick-guest-name');
+            const savedTag = document.getElementById('saved-guest-tag');
+
+            badge.textContent = count;
+
+            if (hasLiked) {
+                btn.classList.remove('bg-terracotta-500', 'hover:bg-terracotta-600');
+                btn.classList.add('bg-terracotta-700', 'hover:bg-terracotta-600', 'ring-2', 'ring-gold-400');
+                icon.className = 'fa-solid fa-heart text-lg text-gold-300';
+                text.textContent = '¡Asistencia Confirmada!';
+                thanksBox.classList.remove('hidden');
+
+                if (savedName) {
+                    nameInput.value = savedName;
+                    savedTag.textContent = `Registrado como: ${savedName} ✓`;
+                    savedTag.classList.remove('hidden');
+                }
+            } else {
+                btn.classList.add('bg-terracotta-500', 'hover:bg-terracotta-600');
+                btn.classList.remove('bg-terracotta-700', 'ring-2', 'ring-gold-400');
+                icon.className = 'fa-regular fa-heart text-lg';
+                text.textContent = '¡Ahí estaré! (Dar Like)';
+                thanksBox.classList.add('hidden');
+            }
+        }
+
+        function triggerLikeBurst(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+            const symbols = ['♥', '✦', '♥', '✿', '♥'];
+            const colors = ['#C85A53', '#C5A059', '#E7A5A1', '#A8443E'];
+
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('span');
+                particle.className = 'like-burst-particle font-serif text-base select-none';
+                particle.textContent = symbols[i % symbols.length];
+                particle.style.color = colors[i % colors.length];
+                particle.style.left = `${originX}px`;
+                particle.style.top = `${originY}px`;
+
+                const angle = (Math.PI * 2 * i) / 12 + (Math.random() * 0.3);
+                const distance = 55 + Math.random() * 55;
+                particle.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                particle.style.setProperty('--ty', `${Math.sin(angle) * distance - 20}px`);
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 950);
+            }
+        }
+
+        function toggleAttendanceLike(event) {
+            const currentlyLiked = localStorage.getItem(STORAGE_KEY_LIKED) === 'true';
+            let currentCount = parseInt(localStorage.getItem(STORAGE_KEY_COUNT), 10);
+            if (isNaN(currentCount)) currentCount = 18;
+
+            const newLiked = !currentlyLiked;
+            const newCount = newLiked ? currentCount + 1 : Math.max(1, currentCount - 1);
+
+            localStorage.setItem(STORAGE_KEY_LIKED, String(newLiked));
+            localStorage.setItem(STORAGE_KEY_COUNT, String(newCount));
+
+            const savedName = localStorage.getItem(STORAGE_KEY_NAME) || '';
+            renderLikeUI(newLiked, newCount, savedName);
+
+            const icon = document.getElementById('like-heart-icon');
+            icon.classList.remove('animate-heart-pop');
+            void icon.offsetWidth;
+            icon.classList.add('animate-heart-pop');
+
+            if (newLiked) {
+                if (event) triggerLikeBurst(event);
+                showToast('¡Gracias por confirmar tu compañía en este día tan especial!');
+            } else {
+                showToast('Has retirado tu confirmación');
+            }
+        }
+
+        function saveOptionalGuestName() {
+            const nameInput = document.getElementById('quick-guest-name');
+            const savedTag = document.getElementById('saved-guest-tag');
+            const cleanName = nameInput.value.trim();
+
+            if (!cleanName) {
+                showToast('Escribe tu nombre si deseas dejarlo anotado');
+                return;
+            }
+
+            localStorage.setItem(STORAGE_KEY_NAME, cleanName);
+            savedTag.textContent = `Registrado como: ${cleanName} ✓`;
+            savedTag.classList.remove('hidden');
+            showToast(`¡Gracias ${cleanName}! Tu nombre quedó anotado.`);
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.addEventListener('click', (e) => {
+            if (e.target.id === 'map-modal') closeModal('map-modal');
+        });
+
+        function shareInvitation() {
+            const shareText = 'Te invito a mi Acto de Graduación - Griselda Merida Vidal (Promo 2026) | Viernes 11 de Diciembre, 3:00 pm en la Unidad Educativa Jatum Pampa. Ubicación: https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A';
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Graduación Griselda Merida Vidal - Promo 2026',
+                    text: shareText,
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = shareText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Texto de invitación copiado para compartir');
+            }
+        }
+
+        // Descarga archivo .ics para el Viernes 11 de Diciembre de 2026 de 15:00 a 18:00 (Hora Bolivia UTC-4 -> 19:00Z a 22:00Z)
+        function downloadICS() {
+            const icsLines = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Graduacion Griselda Merida Vidal//Promo 2026//ES',
+                'BEGIN:VEVENT',
+                'UID:graduacion-griselda-20261211@jatumpampa.edu.bo',
+                'DTSTAMP:20261201T120000Z',
+                'DTSTART:20261211T190000Z',
+                'DTEND:20261211T220000Z',
+                'SUMMARY:Graduación Griselda Merida Vidal - Promo 2026',
+                'DESCRIPTION:Acto de Graduación Promo 2026 en la Unidad Educativa Jatum Pampa. Ubicación: https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A',
+                'LOCATION:Unidad Educativa Jatum Pampa (https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A)',
+                'URL:https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Graduacion_Griselda_Merida_Vidal_2026.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('Evento descargado para tu calendario');
+        }
+
+        function copyMapLink() {
+            const mapUrl = 'https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = mapUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Enlace de Google Maps copiado');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+
+            box.classList.remove('opacity-0', 'translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-4');
+            }, 3200);
+        }
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            createPetals();
+            initLikeState();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
