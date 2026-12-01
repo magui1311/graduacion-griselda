@@ -851,143 +851,171 @@
 
         /**
          * 4. MÚSICA INSTRUMENTAL AMBIENTAL: "SABER QUE SE PUEDE" (Diego Torres)
+         * Motor dual: Web Audio API nativo (instantáneo en móviles/iOS/Android) + Tone.js
          */
         let isMusicPlaying = false;
-        let melodySynth = null;
-        let chordSynth = null;
-        let bassSynth = null;
-        let songPart = null;
+        let audioCtx = null;
+        let musicLoopTimer = null;
+        let currentStepIndex = 0;
 
-        async function initAudio() {
-            if (melodySynth) return;
-            await Tone.start();
+        // Notas en Hz para el arreglo de "Saber que se puede" (Coro en Do Mayor)
+        const NOTE_FREQ = {
+            C2: 65.41, D2: 73.42, E1: 41.20, F1: 43.65, G1: 49.00, G2: 98.00, A1: 55.00, B1: 61.74, D1: 36.71,
+            E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+            C5: 523.25, D5: 587.33, E5: 659.25
+        };
 
-            const reverb = new Tone.Reverb({ decay: 2.8, wet: 0.35 }).toDestination();
+        // Secuencia paso a paso en corcheas (104 BPM -> ~288ms por corchea)
+        const songSteps = [
+            // Compás 1: C ("Sa-ber que se pue-de...")
+            { chord: ['C4', 'E4', 'G4'], bass: 'C2', note: 'G4', dur: 1 },
+            { note: 'A4', dur: 1 },
+            { note: 'C5', dur: 1 },
+            { note: 'D5', dur: 1 },
+            { chord: ['C4', 'E4', 'G4'], bass: 'G2', note: 'E5', dur: 2 },
+            { note: 'D5', dur: 1 },
+            { note: 'C5', dur: 1 },
 
-            melodySynth = new Tone.PolySynth(Tone.Synth, {
-                oscillator: { type: 'triangle' },
-                envelope: { attack: 0.04, decay: 0.35, sustain: 0.45, release: 1.2 },
-                volume: -10
-            }).connect(reverb);
+            // Compás 2: G/B ("que-rer que se pue-da...")
+            { chord: ['B3', 'D4', 'G4'], bass: 'B1', note: 'D5', dur: 3 },
+            { note: 'B4', dur: 1 },
+            { chord: ['B3', 'D4', 'G4'], bass: 'D2', note: 'G4', dur: 1 },
+            { note: 'A4', dur: 1 },
+            { note: 'B4', dur: 1 },
+            { note: 'C5', dur: 1 },
 
-            chordSynth = new Tone.PolySynth(Tone.Synth, {
-                oscillator: { type: 'sine' },
-                envelope: { attack: 0.08, decay: 0.5, sustain: 0.4, release: 1.5 },
-                volume: -17
-            }).connect(reverb);
+            // Compás 3: Am ("qui-tar-se los mie-dos...")
+            { chord: ['A3', 'C4', 'E4'], bass: 'A1', note: 'C5', dur: 2 },
+            { note: 'B4', dur: 1 },
+            { note: 'A4', dur: 1 },
+            { chord: ['A3', 'C4', 'E4'], bass: 'E2', note: 'E4', dur: 2 },
+            { note: 'G4', dur: 1 },
+            { note: 'A4', dur: 1 },
 
-            bassSynth = new Tone.Synth({
-                oscillator: { type: 'sine' },
-                envelope: { attack: 0.05, decay: 0.3, sustain: 0.5, release: 0.8 },
-                volume: -15
-            }).connect(reverb);
+            // Compás 4: Em ("sa-car-los a-fue-ra...")
+            { chord: ['G3', 'B3', 'E4'], bass: 'E1', note: 'B4', dur: 3 },
+            { note: 'G4', dur: 1 },
+            { chord: ['G3', 'B3', 'E4'], bass: 'B1', note: 'E4', dur: 2 },
+            { note: 'G4', dur: 1 },
+            { note: 'A4', dur: 1 },
 
-            const events = [
-                // Compás 1: C ("Sa-ber que se pue-de...")
-                { time: '0:0:0', chord: ['C4', 'E4', 'G4'], bass: 'C2', note: 'G4', dur: '8n' },
-                { time: '0:0:2', note: 'A4', dur: '8n' },
-                { time: '0:1:0', note: 'C5', dur: '8n' },
-                { time: '0:1:2', note: 'D5', dur: '8n' },
-                { time: '0:2:0', chord: ['C4', 'E4', 'G4'], bass: 'G2', note: 'E5', dur: '4n' },
-                { time: '0:3:0', note: 'D5', dur: '8n' },
-                { time: '0:3:2', note: 'C5', dur: '8n' },
+            // Compás 5: F ("pin-tar-se la ca-ra...")
+            { chord: ['F3', 'A3', 'C4'], bass: 'F1', note: 'A4', dur: 1 },
+            { note: 'A4', dur: 1 },
+            { note: 'B4', dur: 1 },
+            { note: 'C5', dur: 1 },
+            { chord: ['F3', 'A3', 'C4'], bass: 'C2', note: 'C5', dur: 2 },
+            { note: 'B4', dur: 1 },
+            { note: 'A4', dur: 1 },
 
-                // Compás 2: G/B ("que-rer que se pue-da...")
-                { time: '1:0:0', chord: ['B3', 'D4', 'G4'], bass: 'B1', note: 'D5', dur: '4n.' },
-                { time: '1:1:2', note: 'B4', dur: '8n' },
-                { time: '1:2:0', chord: ['B3', 'D4', 'G4'], bass: 'D2', note: 'G4', dur: '8n' },
-                { time: '1:2:2', note: 'A4', dur: '8n' },
-                { time: '1:3:0', note: 'B4', dur: '8n' },
-                { time: '1:3:2', note: 'C5', dur: '8n' },
+            // Compás 6: C/E ("co-lor es-pe-ran-za...")
+            { chord: ['E3', 'G3', 'C4'], bass: 'E1', note: 'G4', dur: 1 },
+            { note: 'G4', dur: 1 },
+            { note: 'A4', dur: 1 },
+            { note: 'C5', dur: 1 },
+            { chord: ['E3', 'G3', 'C4'], bass: 'G1', note: 'E5', dur: 2 },
+            { note: 'D5', dur: 1 },
+            { note: 'C5', dur: 1 },
 
-                // Compás 3: Am ("qui-tar-se los mie-dos...")
-                { time: '2:0:0', chord: ['A3', 'C4', 'E4'], bass: 'A1', note: 'C5', dur: '4n' },
-                { time: '2:1:0', note: 'B4', dur: '8n' },
-                { time: '2:1:2', note: 'A4', dur: '8n' },
-                { time: '2:2:0', chord: ['A3', 'C4', 'E4'], bass: 'E2', note: 'E4', dur: '4n' },
-                { time: '2:3:0', note: 'G4', dur: '8n' },
-                { time: '2:3:2', note: 'A4', dur: '8n' },
+            // Compás 7: Dm7 ("ten-tar al fu-tu-ro...")
+            { chord: ['D3', 'F3', 'A3', 'C4'], bass: 'D1', note: 'D5', dur: 1 },
+            { note: 'C5', dur: 1 },
+            { note: 'A4', dur: 1 },
+            { note: 'F4', dur: 1 },
+            { chord: ['D3', 'F3', 'A3', 'C4'], bass: 'A1', note: 'A4', dur: 2 },
+            { note: 'C5', dur: 1 },
+            { note: 'D5', dur: 1 },
 
-                // Compás 4: Em ("sa-car-los a-fue-ra...")
-                { time: '3:0:0', chord: ['G3', 'B3', 'E4'], bass: 'E1', note: 'B4', dur: '4n.' },
-                { time: '3:1:2', note: 'G4', dur: '8n' },
-                { time: '3:2:0', chord: ['G3', 'B3', 'E4'], bass: 'B1', note: 'E4', dur: '4n' },
-                { time: '3:3:0', note: 'G4', dur: '8n' },
-                { time: '3:3:2', note: 'A4', dur: '8n' },
+            // Compás 8: Gsus4 -> G ("con el co-ra-zón...")
+            { chord: ['G3', 'C4', 'D4'], bass: 'G1', note: 'C5', dur: 2 },
+            { note: 'B4', dur: 2 },
+            { chord: ['G3', 'B3', 'D4'], bass: 'D2', note: 'G4', dur: 4 }
+        ];
 
-                // Compás 5: F ("pin-tar-se la ca-ra...")
-                { time: '4:0:0', chord: ['F3', 'A3', 'C4'], bass: 'F1', note: 'A4', dur: '8n' },
-                { time: '4:0:2', note: 'A4', dur: '8n' },
-                { time: '4:1:0', note: 'B4', dur: '8n' },
-                { time: '4:1:2', note: 'C5', dur: '8n' },
-                { time: '4:2:0', chord: ['F3', 'A3', 'C4'], bass: 'C2', note: 'C5', dur: '4n' },
-                { time: '4:3:0', note: 'B4', dur: '8n' },
-                { time: '4:3:2', note: 'A4', dur: '8n' },
-
-                // Compás 6: C/E ("co-lor es-pe-ran-za...")
-                { time: '5:0:0', chord: ['E3', 'G3', 'C4'], bass: 'E1', note: 'G4', dur: '8n' },
-                { time: '5:0:2', note: 'G4', dur: '8n' },
-                { time: '5:1:0', note: 'A4', dur: '8n' },
-                { time: '5:1:2', note: 'C5', dur: '8n' },
-                { time: '5:2:0', chord: ['E3', 'G3', 'C4'], bass: 'G1', note: 'E5', dur: '4n' },
-                { time: '5:3:0', note: 'D5', dur: '8n' },
-                { time: '5:3:2', note: 'C5', dur: '8n' },
-
-                // Compás 7: Dm7 ("ten-tar al fu-tu-ro...")
-                { time: '6:0:0', chord: ['D3', 'F3', 'A3', 'C4'], bass: 'D1', note: 'D5', dur: '8n' },
-                { time: '6:0:2', note: 'C5', dur: '8n' },
-                { time: '6:1:0', note: 'A4', dur: '8n' },
-                { time: '6:1:2', note: 'F4', dur: '8n' },
-                { time: '6:2:0', chord: ['D3', 'F3', 'A3', 'C4'], bass: 'A1', note: 'A4', dur: '4n' },
-                { time: '6:3:0', note: 'C5', dur: '8n' },
-                { time: '6:3:2', note: 'D5', dur: '8n' },
-
-                // Compás 8: Gsus4 -> G ("con el co-ra-zón...")
-                { time: '7:0:0', chord: ['G3', 'C4', 'D4'], bass: 'G1', note: 'C5', dur: '4n' },
-                { time: '7:1:0', note: 'B4', dur: '4n' },
-                { time: '7:2:0', chord: ['G3', 'B3', 'D4'], bass: 'D2', note: 'G4', dur: '2n' }
-            ];
-
-            songPart = new Tone.Part((time, ev) => {
-                if (ev.chord) {
-                    chordSynth.triggerAttackRelease(ev.chord, '2n', time);
-                }
-                if (ev.bass) {
-                    bassSynth.triggerAttackRelease(ev.bass, '4n', time);
-                }
-                if (ev.note) {
-                    melodySynth.triggerAttackRelease(ev.note, ev.dur, time);
-                }
-            }, events);
-
-            songPart.loop = true;
-            songPart.loopEnd = '8:0:0';
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioCtx();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
         }
 
-        async function startMusicIfNotPlaying() {
+        function playToneNote(freq, durationSec, volume, type = 'triangle') {
+            if (!audioCtx || !freq) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.15, durationSec * 1.15));
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + Math.max(0.2, durationSec * 1.2));
+        }
+
+        function scheduleSongStep() {
+            if (!isMusicPlaying) return;
+
+            const step = songSteps[currentStepIndex];
+            const eighthDurationSec = 60 / 104 / 2; // ~0.288s por corchea
+            const noteDurationSec = step.dur * eighthDurationSec;
+
+            // Acorde armónico suave
+            if (step.chord) {
+                step.chord.forEach(n => {
+                    playToneNote(NOTE_FREQ[n], eighthDurationSec * 3.8, 0.045, 'sine');
+                });
+            }
+
+            // Bajo cálido
+            if (step.bass) {
+                playToneNote(NOTE_FREQ[step.bass], eighthDurationSec * 2.2, 0.09, 'sine');
+            }
+
+            // Melodía principal clara y brillante
+            if (step.note) {
+                playToneNote(NOTE_FREQ[step.note], noteDurationSec, 0.14, 'triangle');
+                // Armónico de octava muy sutil para darle brillo tipo piano/celesta
+                playToneNote(NOTE_FREQ[step.note] * 2, noteDurationSec * 0.8, 0.025, 'sine');
+            }
+
+            currentStepIndex = (currentStepIndex + 1) % songSteps.length;
+            musicLoopTimer = setTimeout(scheduleSongStep, noteDurationSec * 1000);
+        }
+
+        function startMusicIfNotPlaying() {
             try {
+                ensureAudioContext();
                 if (!isMusicPlaying) {
-                    await initAudio();
-                    Tone.Transport.bpm.value = 104;
-                    Tone.Transport.start();
-                    songPart.start(0);
                     isMusicPlaying = true;
                     updateMusicButton();
+                    scheduleSongStep();
                 }
             } catch (e) {
                 console.warn('Audio en espera de interacción:', e);
             }
         }
 
-        async function toggleMusic() {
+        function toggleMusic() {
             try {
+                ensureAudioContext();
                 if (!isMusicPlaying) {
-                    await startMusicIfNotPlaying();
+                    startMusicIfNotPlaying();
                     showToast('♪ "Saber que se puede" activada');
                 } else {
-                    songPart.stop();
-                    Tone.Transport.pause();
                     isMusicPlaying = false;
+                    clearTimeout(musicLoopTimer);
                     updateMusicButton();
                     showToast('Música pausada');
                 }
@@ -1009,222 +1037,182 @@
         }
 
         /**
-         * 5. CONFIRMACIÓN DE ASISTENCIA CON LIKE, CALENDARIO (.ICS) Y COMPARTIR
+         * 4. MÚSICA INSTRUMENTAL DINÁMICA Y FESTIVA: "SABER QUE SE PUEDE" (Diego Torres)
+         * Arreglo alegre estilo pop-latino con percusión (bombo, caja, hi-hat), bajo con groove,
+         * rasgueo rítmico sincopado y melodía brillante en Web Audio API nativo.
          */
-        const STORAGE_KEY_LIKED = 'griselda_promo2026_liked';
-        const STORAGE_KEY_COUNT = 'griselda_promo2026_like_count';
-        const STORAGE_KEY_NAME = 'griselda_promo2026_guest_name';
+        let isMusicPlaying = false;
+        let audioCtx = null;
+        let musicLoopTimer = null;
+        let currentStepIndex = 0;
 
-        function initLikeState() {
-            const hasLiked = localStorage.getItem(STORAGE_KEY_LIKED) === 'true';
-            const storedCount = parseInt(localStorage.getItem(STORAGE_KEY_COUNT), 10);
-            const count = !isNaN(storedCount) ? storedCount : 18;
-            const savedName = localStorage.getItem(STORAGE_KEY_NAME) || '';
+        // Notas en Hz para el arreglo dinámico de "Saber que se puede" (Do Mayor alegre)
+        const NOTE_FREQ = {
+            C2: 65.41, D2: 73.42, E1: 41.20, F1: 43.65, G1: 49.00, G2: 98.00, A1: 55.00, B1: 61.74, D1: 36.71,
+            E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+            C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99
+        };
 
-            renderLikeUI(hasLiked, count, savedName);
+        // Secuencia dinámica paso a paso en corcheas (118 BPM -> ritmo alegre de celebración)
+        const songSteps = [
+            // Compás 1: C ("Sa-ber que se pue-de...")
+            { chord: ['C4', 'E4', 'G4'], bass: 'C2', note: 'G4', dur: 1, drum: 'kick' },
+            { note: 'A4', dur: 1, drum: 'hat' },
+            { chord: ['C4', 'E4', 'G4'], note: 'C5', dur: 1, drum: 'snare' },
+            { note: 'D5', dur: 1, drum: 'hat' },
+            { chord: ['C4', 'E4', 'G4'], bass: 'G2', note: 'E5', dur: 2, drum: 'kick' },
+            { chord: ['C4', 'E4', 'G4'], note: 'D5', dur: 1, drum: 'snare' },
+            { note: 'C5', dur: 1, drum: 'hat' },
+
+            // Compás 2: G/B ("que-rer que se pue-da...")
+            { chord: ['B3', 'D4', 'G4'], bass: 'B1', note: 'D5', dur: 3, drum: 'kick' },
+            { chord: ['B3', 'D4', 'G4'], note: 'B4', dur: 1, drum: 'snare' },
+            { chord: ['B3', 'D4', 'G4'], bass: 'D2', note: 'G4', dur: 1, drum: 'kick' },
+            { note: 'A4', dur: 1, drum: 'hat' },
+            { chord: ['B3', 'D4', 'G4'], note: 'B4', dur: 1, drum: 'snare' },
+            { note: 'C5', dur: 1, drum: 'hat' },
+
+            // Compás 3: Am ("qui-tar-se los mie-dos...")
+            { chord: ['A3', 'C4', 'E4'], bass: 'A1', note: 'C5', dur: 2, drum: 'kick' },
+            { chord: ['A3', 'C4', 'E4'], note: 'B4', dur: 1, drum: 'snare' },
+            { note: 'A4', dur: 1, drum: 'hat' },
+            { chord: ['A3', 'C4', 'E4'], bass: 'E2', note: 'E4', dur: 2, drum: 'kick' },
+            { chord: ['A3', 'C4', 'E4'], note: 'G4', dur: 1, drum: 'snare' },
+            { note: 'A4', dur: 1, drum: 'hat' },
+
+            // Compás 4: Em ("sa-car-los a-fue-ra...")
+            { chord: ['G3', 'B3', 'E4'], bass: 'E1', note: 'B4', dur: 3, drum: 'kick' },
+            { chord: ['G3', 'B3', 'E4'], note: 'G4', dur: 1, drum: 'snare' },
+            { chord: ['G3', 'B3', 'E4'], bass: 'B1', note: 'E4', dur: 2, drum: 'kick' },
+            { chord: ['G3', 'B3', 'E4'], note: 'G4', dur: 1, drum: 'snare' },
+            { note: 'A4', dur: 1, drum: 'hat' },
+
+            // Compás 5: F ("pin-tar-se la ca-ra...")
+            { chord: ['F3', 'A3', 'C4'], bass: 'F1', note: 'A4', dur: 1, drum: 'kick' },
+            { note: 'A4', dur: 1, drum: 'hat' },
+            { chord: ['F3', 'A3', 'C4'], note: 'B4', dur: 1, drum: 'snare' },
+            { note: 'C5', dur: 1, drum: 'hat' },
+            { chord: ['F3', 'A3', 'C4'], bass: 'C2', note: 'C5', dur: 2, drum: 'kick' },
+            { chord: ['F3', 'A3', 'C4'], note: 'B4', dur: 1, drum: 'snare' },
+            { note: 'A4', dur: 1, drum: 'hat' },
+
+            // Compás 6: C/E ("co-lor es-pe-ran-za...")
+            { chord: ['E3', 'G3', 'C4'], bass: 'E1', note: 'G4', dur: 1, drum: 'kick' },
+            { note: 'G4', dur: 1, drum: 'hat' },
+            { chord: ['E3', 'G3', 'C4'], note: 'A4', dur: 1, drum: 'snare' },
+            { note: 'C5', dur: 1, drum: 'hat' },
+            { chord: ['E3', 'G3', 'C4'], bass: 'G1', note: 'E5', dur: 2, drum: 'kick' },
+            { chord: ['E3', 'G3', 'C4'], note: 'D5', dur: 1, drum: 'snare' },
+            { note: 'C5', dur: 1, drum: 'hat' },
+
+            // Compás 7: Dm7 ("ten-tar al fu-tu-ro...")
+            { chord: ['D3', 'F3', 'A3', 'C4'], bass: 'D1', note: 'D5', dur: 1, drum: 'kick' },
+            { note: 'C5', dur: 1, drum: 'hat' },
+            { chord: ['D3', 'F3', 'A3', 'C4'], note: 'A4', dur: 1, drum: 'snare' },
+            { note: 'F4', dur: 1, drum: 'hat' },
+            { chord: ['D3', 'F3', 'A3', 'C4'], bass: 'A1', note: 'A4', dur: 2, drum: 'kick' },
+            { chord: ['D3', 'F3', 'A3', 'C4'], note: 'C5', dur: 1, drum: 'snare' },
+            { note: 'D5', dur: 1, drum: 'hat' },
+
+            // Compás 8: Gsus4 -> G ("con el co-ra-zón...")
+            { chord: ['G3', 'C4', 'D4'], bass: 'G1', note: 'C5', dur: 2, drum: 'kick' },
+            { chord: ['G3', 'B3', 'D4'], bass: 'B1', note: 'B4', dur: 2, drum: 'snare' },
+            { chord: ['G3', 'B3', 'D4'], bass: 'D2', note: 'G4', dur: 2, drum: 'kick' },
+            { chord: ['G3', 'B3', 'D4'], bass: 'G1', note: 'D5', dur: 2, drum: 'snare' }
+        ];
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioCtx();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
         }
 
-        function renderLikeUI(hasLiked, count, savedName) {
-            const btn = document.getElementById('like-attend-btn');
-            const icon = document.getElementById('like-heart-icon');
-            const text = document.getElementById('like-btn-text');
-            const badge = document.getElementById('like-counter-badge');
-            const thanksBox = document.getElementById('like-thanks-box');
-            const nameInput = document.getElementById('quick-guest-name');
-            const savedTag = document.getElementById('saved-guest-tag');
+        // Sintetizador de percusión pop-latina (bombo cálido, caja brillante y hi-hat rítmico)
+        function playPercussion(type) {
+            if (!audioCtx || !type) return;
+            const now = audioCtx.currentTime;
 
-            badge.textContent = count;
+            if (type === 'kick') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(135, now);
+                osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
 
-            if (hasLiked) {
-                btn.classList.remove('bg-terracotta-500', 'hover:bg-terracotta-600');
-                btn.classList.add('bg-terracotta-700', 'hover:bg-terracotta-600', 'ring-2', 'ring-gold-400');
-                icon.className = 'fa-solid fa-heart text-lg text-gold-300';
-                text.textContent = '¡Asistencia Confirmada!';
-                thanksBox.classList.remove('hidden');
+                gain.gain.setValueAtTime(0.24, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
 
-                if (savedName) {
-                    nameInput.value = savedName;
-                    savedTag.textContent = `Registrado como: ${savedName} ✓`;
-                    savedTag.classList.remove('hidden');
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.17);
+            } else if (type === 'snare' || type === 'hat') {
+                const bufferSize = audioCtx.sampleRate * (type === 'snare' ? 0.11 : 0.045);
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
                 }
-            } else {
-                btn.classList.add('bg-terracotta-500', 'hover:bg-terracotta-600');
-                btn.classList.remove('bg-terracotta-700', 'ring-2', 'ring-gold-400');
-                icon.className = 'fa-regular fa-heart text-lg';
-                text.textContent = '¡Ahí estaré! (Dar Like)';
-                thanksBox.classList.add('hidden');
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = type === 'snare' ? 'bandpass' : 'highpass';
+                filter.frequency.setValueAtTime(type === 'snare' ? 1800 : 6500, now);
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(type === 'snare' ? 0.09 : 0.038, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + (type === 'snare' ? 0.11 : 0.04));
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start(now);
             }
         }
 
-        function triggerLikeBurst(event) {
-            const rect = event.currentTarget.getBoundingClientRect();
-            const originX = rect.left + rect.width / 2;
-            const originY = rect.top + rect.height / 2;
-            const symbols = ['♥', '✦', '♥', '✿', '♥'];
-            const colors = ['#C85A53', '#C5A059', '#E7A5A1', '#A8443E'];
+        function playToneNote(freq, durationSec, volume, type = 'triangle') {
+            if (!audioCtx || !freq) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
 
-            for (let i = 0; i < 12; i++) {
-                const particle = document.createElement('span');
-                particle.className = 'like-burst-particle font-serif text-base select-none';
-                particle.textContent = symbols[i % symbols.length];
-                particle.style.color = colors[i % colors.length];
-                particle.style.left = `${originX}px`;
-                particle.style.top = `${originY}px`;
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
 
-                const angle = (Math.PI * 2 * i) / 12 + (Math.random() * 0.3);
-                const distance = 55 + Math.random() * 55;
-                particle.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
-                particle.style.setProperty('--ty', `${Math.sin(angle) * distance - 20}px`);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.14, durationSec * 1.1));
 
-                document.body.appendChild(particle);
-                setTimeout(() => particle.remove(), 950);
-            }
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + Math.max(0.16, durationSec * 1.15));
         }
 
-        function toggleAttendanceLike(event) {
-            const currentlyLiked = localStorage.getItem(STORAGE_KEY_LIKED) === 'true';
-            let currentCount = parseInt(localStorage.getItem(STORAGE_KEY_COUNT), 10);
-            if (isNaN(currentCount)) currentCount = 18;
+        function scheduleSongStep() {
+            if (!isMusicPlaying) return;
 
-            const newLiked = !currentlyLiked;
-            const newCount = newLiked ? currentCount + 1 : Math.max(1, currentCount - 1);
+            const step = songSteps[currentStepIndex];
+            const eighthDurationSec = 60 / 118 / 2; // 118 BPM: ritmo mucho más vivo y festivo
+            const noteDurationSec = step.dur * eighthDurationSec;
 
-            localStorage.setItem(STORAGE_KEY_LIKED, String(newLiked));
-            localStorage.setItem(STORAGE_KEY_COUNT, String(newCount));
-
-            const savedName = localStorage.getItem(STORAGE_KEY_NAME) || '';
-            renderLikeUI(newLiked, newCount, savedName);
-
-            const icon = document.getElementById('like-heart-icon');
-            icon.classList.remove('animate-heart-pop');
-            void icon.offsetWidth;
-            icon.classList.add('animate-heart-pop');
-
-            if (newLiked) {
-                if (event) triggerLikeBurst(event);
-                showToast('¡Gracias por confirmar tu compañía en este día tan especial!');
-            } else {
-                showToast('Has retirado tu confirmación');
-            }
-        }
-
-        function saveOptionalGuestName() {
-            const nameInput = document.getElementById('quick-guest-name');
-            const savedTag = document.getElementById('saved-guest-tag');
-            const cleanName = nameInput.value.trim();
-
-            if (!cleanName) {
-                showToast('Escribe tu nombre si deseas dejarlo anotado');
-                return;
+            // Percusión dinámica
+            if (step.drum) {
+                playPercussion(step.drum);
             }
 
-            localStorage.setItem(STORAGE_KEY_NAME, cleanName);
-            savedTag.textContent = `Registrado como: ${cleanName} ✓`;
-            savedTag.classList.remove('hidden');
-            showToast(`¡Gracias ${cleanName}! Tu nombre quedó anotado.`);
-        }
-
-        function openModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal(id) {
-            const modal = document.getElementById(id);
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        window.addEventListener('click', (e) => {
-            if (e.target.id === 'map-modal') closeModal('map-modal');
-        });
-
-        function shareInvitation() {
-            const shareText = 'Te invito a mi Acto de Graduación - Griselda Merida Vidal (Promo 2026) | Viernes 11 de Diciembre, 3:00 pm en la Unidad Educativa Jatum Pampa. Ubicación: https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A';
-            if (navigator.share) {
-                navigator.share({
-                    title: 'Graduación Griselda Merida Vidal - Promo 2026',
-                    text: shareText,
-                    url: window.location.href
-                }).catch(() => {});
-            } else {
-                const tempInput = document.createElement('textarea');
-                tempInput.value = shareText;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                showToast('Texto de invitación copiado para compartir');
-            }
-        }
-
-        // Descarga archivo .ics para el Viernes 11 de Diciembre de 2026 de 15:00 a 18:00 (Hora Bolivia UTC-4 -> 19:00Z a 22:00Z)
-        function downloadICS() {
-            const icsLines = [
-                'BEGIN:VCALENDAR',
-                'VERSION:2.0',
-                'PRODID:-//Graduacion Griselda Merida Vidal//Promo 2026//ES',
-                'BEGIN:VEVENT',
-                'UID:graduacion-griselda-20261211@jatumpampa.edu.bo',
-                'DTSTAMP:20261201T120000Z',
-                'DTSTART:20261211T190000Z',
-                'DTEND:20261211T220000Z',
-                'SUMMARY:Graduación Griselda Merida Vidal - Promo 2026',
-                'DESCRIPTION:Acto de Graduación Promo 2026 en la Unidad Educativa Jatum Pampa. Ubicación: https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A',
-                'LOCATION:Unidad Educativa Jatum Pampa (https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A)',
-                'URL:https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A',
-                'END:VEVENT',
-                'END:VCALENDAR'
-            ].join('\r\n');
-
-            const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Graduacion_Griselda_Merida_Vidal_2026.ics';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            showToast('Evento descargado para tu calendario');
-        }
-
-        function copyMapLink() {
-            const mapUrl = 'https://maps.app.goo.gl/YMnnjSd7BSpzQKJ8A';
-            const tempInput = document.createElement('textarea');
-            tempInput.value = mapUrl;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast('Enlace de Google Maps copiado');
-        }
-
-        let toastTimer;
-        function showToast(msg) {
-            const box = document.getElementById('toast-box');
-            const text = document.getElementById('toast-message');
-            text.textContent = msg;
-
-            box.classList.remove('opacity-0', 'translate-y-4');
-            box.classList.add('opacity-100', 'translate-y-0');
-
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                box.classList.remove('opacity-100', 'translate-y-0');
-                box.classList.add('opacity-0', 'translate-y-4');
-            }, 3200);
-        }
-
-        // Inicialización
-        window.addEventListener('DOMContentLoaded', () => {
-            createPetals();
-            initLikeState();
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
-        });
-    </script>
-</body>
-</html>
+            // Rasgueo rítmico de acordes con ligero arpegio (efecto guitarra/teclado pop)
+            if (step.chord) {
+                step.chord.forEach((n, idx) => {
+                    setTimeout(() => {
+                        if (isMusicPlaying) {
+                            playToneNote(NOTE_FREQ[n], eighthDurationSec * 1.8, 0.055,
