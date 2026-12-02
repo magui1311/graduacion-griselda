@@ -420,9 +420,7 @@
                             class="w-full sm:w-auto flex-1 py-3.5 px-6 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-sans font-semibold text-xs sm:text-sm tracking-wider uppercase shadow-md border border-terracotta-400 transition-all transform active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer">
                             <i id="like-heart-icon" class="fa-regular fa-heart text-lg transition-transform"></i>
                             <span id="like-btn-text">¡Ahí estaré! (Dar Like)</span>
-                            <span id="like-counter-badge" class="ml-1 px-2.5 py-0.5 rounded-full bg-white/20 text-white font-bold text-xs">
-                                18
-                            </span>
+                            
                         </button>
                     </div>
 
@@ -707,12 +705,12 @@
             const btn = document.getElementById('like-attend-btn');
             const icon = document.getElementById('like-heart-icon');
             const text = document.getElementById('like-btn-text');
-            const badge = document.getElementById('like-counter-badge');
+            
             const thanksBox = document.getElementById('like-thanks-box');
             const nameInput = document.getElementById('quick-guest-name');
             const savedTag = document.getElementById('saved-guest-tag');
 
-            badge.textContent = count;
+            
 
             if (hasLiked) {
                 btn.classList.remove('bg-terracotta-500', 'hover:bg-terracotta-600');
